@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Giulio's Apps</title>
+<style>
+:root{--bg:#0b1724;--card:#112235;--line:#22384f;--ink:#eef2f4;--mut:#93a7ba;--acc:#ff7a52;--serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,sans-serif;padding:0 20px}
+.w{max-width:960px;margin:auto}
+nav{display:flex;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line);font-size:14px;color:var(--mut)}
+nav{align-items:baseline}
+nav b{color:var(--ink);font:700 22px/1.2 "Avenir Next",Avenir,Montserrat,"Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+nav span{font:500 15px/1.2 "Avenir Next",Avenir,Montserrat,"Segoe UI",system-ui,sans-serif;letter-spacing:.04em}
+header{padding:64px 0 40px}
+h1{font:400 clamp(40px,8vw,76px)/1.04 var(--serif);letter-spacing:-.02em}
+h1 em{color:var(--acc)}
+header p{color:var(--mut);max-width:52ch;margin-top:18px}
+.filtri{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+button{font:inherit;font-size:14px;background:none;color:var(--mut);border:1px solid var(--line);border-radius:99px;padding:6px 14px;cursor:pointer}
+button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#14100e}
+.griglia{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.top{display:flex;justify-content:space-between;align-items:center}
+.glifo{width:44px;height:44px;border-radius:12px;background:var(--acc);color:#14100e;display:grid;place-items:center;font:600 22px var(--serif)}
+.cat{font-size:13px;color:var(--mut)}
+h2{font:400 26px/1.2 var(--serif)}
+.card p{color:var(--mut);flex:1}
+.azioni{display:flex;gap:16px;font-size:15px}
+.azioni a{color:var(--acc)}
+.vuota{border-style:dashed;background:none}
+footer{margin:64px 0 0;padding:24px 0 40px;border-top:1px solid var(--line);color:var(--mut);font-size:14px}
+button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="w">
+<nav><b>Giulio's Apps</b><span>Open Source</span></nav>
+<header>
+<h1>Piccole app,<br><em>grandi sbatti in meno.</em></h1>
+<p>App semplici per problemi veri. Aprile con un clic, falle tue, portale sempre con te.</p>
+</header>
+<div class="filtri" id="filtri"></div>
+<main class="griglia" id="griglia"></main>
+<footer>Ideato da Giulio. Usa, scarica, migliora.</footer>
+</div>
+<script>
+// Per aggiungere un'app basta aggiungere una riga qui.
+const APP=[
+ {nome:"Argentina on the road",cat:"viaggi",testo:"Basta chat infinite su dove andare. Quattro itinerari, cartina, budget e voti: il gruppo decide, tu fai la valigia.",url:"apps/argentina/"}
+];
+let filtro="tutte";
+const $=id=>document.getElementById(id);
+function disegna(){
+ const cats=["tutte",...new Set(APP.map(a=>a.cat))];
+ $("filtri").innerHTML=cats.map(c=>`<button type="button" data-c="${c}" aria-pressed="${c===filtro}">${c}</button>`).join("");
+ $("griglia").innerHTML=APP.filter(a=>filtro==="tutte"||a.cat===filtro).map(a=>`<article class="card"><div class="top"><span class="glifo">${a.nome[0]}</span><span class="cat">${a.cat}</span></div><h2>${a.nome}</h2><p>${a.testo}</p><div class="azioni"><a href="${a.url}">Apri</a><a href="${a.url}index.html" download="argentina-on-the-road.html">Scarica</a><a href="${a.url}manuale.html">Manuale</a></div></article>`).join("")+`<article class="card vuota"><h2>Il bello deve ancora venire</h2><p>Nuove app in cantiere. Torna a trovarci.</p></article>`;
+}
+$("filtri").onclick=e=>{const c=e.target.dataset.c;if(c){filtro=c;disegna()}};
+disegna();
+</script>
+</body>
+</html>
