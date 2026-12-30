@@ -1,0 +1,4 @@
+Three.js: licenza MIT (assets/three/LICENSE).
+Firebase SDK (assets/firebase.js): licenza Apache 2.0.
+Font Archivo: SIL Open Font License 1.1. Font Permanent Marker: licenza Apache 2.0.
+Logo, oggetti 3D, video e animazioni: Giulio's Apps.
