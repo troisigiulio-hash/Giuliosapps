@@ -3,7 +3,7 @@
 :root{--carta:#f3f2ed;--ink:#0b0b0b;--acid:#b6ff00;--gri:#5d5c57;color-scheme:light}
 *{box-sizing:border-box;margin:0}
 [hidden]{display:none!important}
-html{scroll-behavior:smooth;background:var(--carta)}
+html{background:var(--carta)}
 body{background:var(--carta);color:var(--ink);font:500 17px/1.5 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
 :focus-visible{outline:3px solid var(--ink);outline-offset:3px;box-shadow:0 0 0 3px var(--acid)}
@@ -15,6 +15,8 @@ h1,h2,strong,.az b{font-stretch:125%;font-weight:900;letter-spacing:-.02em}
 .man a{text-decoration:none;background:linear-gradient(var(--acid),var(--acid)) 0 100%/100% 45% no-repeat}
 /* video */
 .hero{position:relative;height:min(72vh,58vw);min-height:300px;background:#080808;overflow:hidden}
+.hero video::-webkit-media-controls-start-playback-button,.hero video::-webkit-media-controls{display:none!important;-webkit-appearance:none}
+.hero .riserva{position:absolute;left:0;top:-1px;width:100%;height:calc(100% + 2px);object-fit:cover;object-position:60% 70%}
 .hero video{width:100%;height:calc(100% + 2px);margin-top:-1px;object-fit:cover;object-position:60% 70%;display:block}
 .grana{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:overlay;pointer-events:none}
 /* app */
@@ -92,7 +94,7 @@ body.live{overflow:hidden}#live{position:fixed;inset:0;display:flex;flex-directi
 @media(max-width:1020px){}
 @media(max-width:760px){
  .testa{height:58px}.logo{width:112px;height:112px;left:2px;top:-6px}
- .hero{height:auto;min-height:0;aspect-ratio:16/9}.hero video{object-position:center}main{padding-top:36px}
+ .hero{height:auto;min-height:0;aspect-ratio:16/9}.hero video,.hero .riserva{object-position:center}main{padding-top:36px}
  .titolo{padding:0 16px 26px}.titolo h1{font-size:13.2vw;white-space:normal}.titolo p{padding-top:14px;font-size:18px}
  .griglia{grid-template-columns:1fr}.card,.card:nth-child(3n+1){border-left:0;border-bottom:3px solid var(--ink)}.card:last-child{border-bottom:0}.card canvas{height:100vw}
  .voce{font-size:46px}.sotto strong{font-size:26px}
@@ -101,4 +103,4 @@ body.live{overflow:hidden}#live{position:fixed;inset:0;display:flex;flex-directi
  .palco+.info .indietro{position:absolute;top:12px;left:12px;z-index:2}.az{padding:18px}.az b{font-size:24px}.az span{font-size:14px;max-width:13ch}
  .barra strong{display:none}.barra{grid-template-columns:auto 1fr}.barra a,.barra button{padding:10px}
 }
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}

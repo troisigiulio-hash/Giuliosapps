@@ -28,7 +28,7 @@ const con3D=avvia3D(); let vScheda=null,filtro="tutte",viste=[];
 await Promise.race([Promise.all([document.fonts.load("900 40px Archivo"),document.fonts.load('40px "Permanent Marker"')]),new Promise(r=>setTimeout(r,3500))]).catch(()=>{});
 
 // ----- video e grana
-const vid=$('video');vid.src=innerWidth<700?'assets/hero-s.mp4':'assets/hero.mp4';if(calmo){vid.removeAttribute('autoplay');vid.pause()}else vid.play().catch(()=>{});
+// il video si avvia da solo da uno script in index.html, prima di tutto il resto
 {const c=document.querySelector('.grana'),g=c.getContext('2d');c.width=720;c.height=300;const d=g.createImageData(720,300);let n=0;const f=()=>{if(!(n++%4)&&scrollY<innerHeight&&!$('sito').hidden){for(let i=0;i<d.data.length;i+=4){const v=Math.random()*255;d.data[i]=d.data[i+1]=d.data[i+2]=v;d.data[i+3]=34}g.putImageData(d,0,0)}if(!calmo)requestAnimationFrame(f)};f()}
 
 // ----- logo
@@ -78,8 +78,9 @@ function rotta(){const h=decodeURIComponent(location.hash.slice(1)),a=APP.find(x
  document.title=a?`${a.nome} · Giulio's Apps`:"Giulio's Apps";
  if(dove==='scheda'){scheda(a);scrollTo(0,0);$('scheda').querySelector('h1').focus({preventScroll:true})}
  else if(dove==='live')live(a);
- else if(prima!=='sito'){scrollTo({top:yHome,behavior:'instant'});vid.play?.().catch(()=>{})}
- else if(h==='home')scrollTo({top:0});
+ else if(prima!=='sito'){scrollTo({top:yHome,behavior:'instant'});window.avviaVideo?.()}
+ else if(h==='home')scrollTo({top:0,behavior:'smooth'});
+ if(dove==='sito'&&(h==='home'||h==='apps'))history.replaceState(null,'',location.pathname+location.search);
  prima=dove}
 addEventListener('hashchange',rotta);rotta();
 
