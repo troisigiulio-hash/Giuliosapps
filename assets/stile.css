@@ -86,7 +86,7 @@ body.live{overflow:hidden}#live{position:fixed;inset:0;display:flex;flex-directi
 @media(max-width:1020px){}
 @media(max-width:760px){
  .testa{height:58px}.logo{width:112px;height:112px;left:2px;top:-6px}
- .hero{height:58vh}.hero video{object-position:72% 70%}main{padding-top:36px}
+ .hero{height:auto;min-height:0;aspect-ratio:16/9}.hero video{object-position:center}main{padding-top:36px}
  .titolo{padding:0 16px 26px}.titolo h1{font-size:13.2vw;white-space:normal}.titolo p{padding-top:14px;font-size:18px}
  .griglia{grid-template-columns:1fr}.card,.card:nth-child(3n+1){border-left:0;border-bottom:3px solid var(--ink)}.card:last-child{border-bottom:0}.card canvas{height:100vw}
  .voce{font-size:46px}.sotto strong{font-size:26px}
