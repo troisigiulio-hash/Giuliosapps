@@ -6,9 +6,9 @@ import {apriChat,chiudiChat} from './commenti.js';
 // stato: "available" (si apre), "soldout" (non si apre), "next" (in arrivo)
 // oggetto: la grafica 3D, tra "valigia", "macchina" e "telo" (si creano in scena.js)
 const APP=[
- {nome:"App Argentina",slug:"argentina",cat:"viaggi",stato:"available",oggetto:"valigia",url:"apps/argentina/",peso:"6,8 MB",
-  testo:"Basta chat infinite su dove andare. Quattro itinerari, cartina, budget e voti: il gruppo decide, tu fai la valigia.",
-  puoi:["Scorrere quattro itinerari giorno per giorno sulla cartina","Metterli a confronto uno accanto all'altro","Calcolare il budget per persona","Votare quello che preferisci","Leggere consigli su cibo e viaggio"]},
+ {nome:"App Argentina",slug:"argentina",cat:"viaggi",stato:"available",oggetto:"valigia",url:"apps/argentina/",peso:"6,1 MB",
+  testo:"Basta chat infinite su dove andare. Scegli i posti sulla cartina, componi il tuo giro e guarda quelli degli altri.",
+  puoi:["Comporre il tuo viaggio trascinando i posti sulla cartina","Salvarlo sul sito e vedere i viaggi di tutti","Partire dal viaggio di un altro e cambiarlo","Vedere giorni, chilometri e tempi di ogni spostamento","Scoprire foto, esperienze e piatti di ogni posto","Stimare il budget a persona"]},
  {nome:"App PLIS",slug:"plis",cat:"manutenzione",stato:"soldout",oggetto:"macchina"},
  {nome:"???",slug:"next",cat:"in arrivo",stato:"next",oggetto:"telo"}
 ];
