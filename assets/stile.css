@@ -36,6 +36,8 @@ main{padding:56px 0 0}
 .available em{background:var(--acid)}.soldout em{background:var(--ink);color:var(--carta)}
 .voce{position:absolute;left:0;right:0;top:26px;text-align:center;font-family:"Permanent Marker",Archivo;font-size:clamp(30px,3.6vw,54px);line-height:1;transform:rotate(-5deg) scale(.7);opacity:0;transition:.18s;pointer-events:none}
 .parla .voce{opacity:1;transform:rotate(-5deg)}
+/* con 5 app: due sopra e tre sotto */
+@media(min-width:761px){.griglia:has(.card:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr))}.griglia:has(.card:nth-child(5):last-child) .card{grid-column:span 2;border-left:3px solid var(--ink)}.griglia:has(.card:nth-child(5):last-child) .card:nth-child(-n+2){grid-column:span 3;border-bottom:3px solid var(--ink)}.griglia:has(.card:nth-child(5):last-child) .card:nth-child(1),.griglia:has(.card:nth-child(5):last-child) .card:nth-child(3){border-left:0}}
 /* con 4 app: due per riga, senza spazi vuoti */
 @media(min-width:761px){.griglia:has(.card:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}.griglia:has(.card:nth-child(4):last-child) .card{border-left:3px solid var(--ink)}.griglia:has(.card:nth-child(4):last-child) .card:nth-child(odd){border-left:0}.griglia:has(.card:nth-child(4):last-child) .card:nth-child(-n+2){border-bottom:3px solid var(--ink)}}
 /* piede */

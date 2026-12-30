@@ -4,3 +4,5 @@ Font Archivo: SIL Open Font License 1.1. Font Permanent Marker: licenza Apache 2
 Logo, oggetti 3D, video e animazioni: Giulio's Apps.
 
 Copertina My Favignana: costa (c) OpenStreetMap contributors, ODbL. Rilievo: Mapzen, AWS Terrain Tiles.
+
+Favignana Drift: crediti e licenze in apps/favignana-drift/manuale.html e licenze.txt.

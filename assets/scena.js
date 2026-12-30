@@ -151,7 +151,25 @@ function telo(v){const N=220,K=90,p=[],ix=[],H=2.3,base=[];
  v.perno.add(ombra(4.4,4.2,-H/2-.01));let e=0;v.scuoti=()=>{e=1};const P=g.attributes.position;
  return(t,dt)=>{e*=.965;const on=e>.02;if(on||v._w){v._w=on;for(let i=0;i<base.length;i++){const[x,y,z,s,a]=base[i],w=on?e*s*.13*Math.sin(t*22+a*3+y*3):0;P.setXYZ(i,x*(1+w),y+(on&&s<.35?e*.12*Math.abs(Math.sin(t*16+a)):0),z*(1+w))}P.needsUpdate=true;g.computeVertexNormals()}car.rotation.x=.04*Math.sin(t*1.4)+e*.5*Math.sin(t*20)}}
 
-const FAI={valigia,isola,macchina,telo};
+// ---------- Favignana Drift: cabinato da sala giochi, con le foto vere del gioco sullo schermo
+function cabinato(v){const g=new T.Group();v.perno.add(g);const c=cromo(),n=nero(.3),ac=verde();
+ const s=new T.Shape();s.moveTo(-.8,-1.7);s.lineTo(.72,-1.7);s.lineTo(.72,-.5);s.lineTo(1.02,-.28);s.lineTo(1.0,-.1);s.lineTo(.42,.06);s.lineTo(.12,1.12);s.lineTo(.5,1.3);s.lineTo(.46,1.82);s.lineTo(-.8,1.82);s.closePath();
+ const lato=(z,d,m,b=.03)=>{const e=new T.ExtrudeGeometry(s,{depth:d,bevelEnabled:true,bevelThickness:b,bevelSize:b,bevelSegments:3});e.translate(0,0,-d/2);const o=M(e,m,0,0,z);return o};
+ const corpo=new T.Group();corpo.rotation.y=-Math.PI/2;g.add(corpo);
+ const fianco=new T.MeshPhysicalMaterial({color:'#d3122f',roughness:.25,clearcoat:1});for(const z of[-.93,.93])corpo.add(lato(z,.09,fianco));for(const z of[-.93,.93]){const o=lato(z,.05,c,.05);o.scale.set(1.0,1.0,1);corpo.add(o)}
+ const int=lato(0,1.72,n,.001);int.scale.set(.955,.985,1);corpo.add(int);
+ const piano=(w,h,m,x,y,rz)=>{const p=M(new T.PlaneGeometry(w,h),m);const q=new T.Group();q.position.set(x,y,0);q.rotation.z=rz;p.rotation.y=Math.PI/2;q.add(p);corpo.add(q);return p};
+ const L=new T.TextureLoader(),im=['guida','faro','bar'].map(k=>{const t=L.load(`assets/drift-${k}.jpg`);t.colorSpace=T.SRGBColorSpace;t.anisotropy=8;return t});
+ const sch=new T.MeshBasicMaterial({map:im[0]});piano(1.6,1.08,nero(.2),.285,.6,.275);piano(1.42,.98,sch,.305,.605,.275);
+ const ins=new T.MeshStandardMaterial({emissive:'#fff',emissiveIntensity:.55,roughness:.4});ins.map=ins.emissiveMap=tela(1024,300,(q,w,h)=>{q.fillStyle=ACID;q.fillRect(0,0,w,h);q.fillStyle=INK;q.textAlign='center';q.font=`italic 900 150px ${FONT}`;q.setTransform(1,0,-.18,1,20,0);const r=(x,y,l)=>{q.save();const m=q.measureText(x).width;q.translate(w/2,y);q.scale(l/m,1);q.fillText(x,0,0);q.restore()};r('FAVIGNANA',140,860);r('DRIFT',272,860)});
+ piano(1.76,.5,ins,.52,1.56,.076);
+ const cr=new T.Group();cr.position.set(.76,.02,0);cr.rotation.z=.27;corpo.add(cr);const vol=new T.Group();vol.position.set(.0,.26,.0);vol.rotation.set(0,Math.PI/2,0);const vr=new T.Group();vr.rotation.x=-.55;vol.add(vr);const vg=new T.Group();vr.add(vg);vg.add(M(new T.TorusGeometry(.3,.045,14,48),n));for(const r of[0,2.1,4.2])vg.add(M(box(.05,.28,.03,.01),c,Math.sin(r)*.14,-Math.cos(r)*.14,0,0,0,r));vg.add(M(cil(.08,.08,.06),ac,0,0,.02,Math.PI/2));vr.add(M(cil(.05,.05,.34),c,0,0,-.18,Math.PI/2));cr.add(vol);
+ for(const[z,m]of[[-.62,ac],[.62,fianco],[-.42,c]])cr.add(M(cil(.07,.08,.06),m,.02,.06,z));
+ for(const z of[-.25,.25]){corpo.add(M(box(.03,.42,.3,.01),c,.735,-1.05,z));corpo.add(M(box(.03,.16,.04,.01),ac,.755,-.98,z))}
+ v.perno.add(ombra(4.6,4.2,-1.74));g.position.y=0;g.scale.setScalar(.98);
+ return(t,dt)=>{sch.map=im[Math.floor(t/2.4)%3];vg.rotation.z=.7*Math.sin(t*1.7)+.25*Math.sin(t*4.1)}}
+
+const FAI={valigia,isola,cabinato,macchina,telo};
 // Card e schermata: oggetto che gira piano, segue il mouse, si trascina; con blocco se sold out
 export function creaOggetto(v,{oggetto,soldout,trascina}){
  const passo=FAI[oggetto](v),st={su:0,vuole:0,a:oggetto==='macchina'?-.55:-.42,va:0,px:0,py:0};let bl;
