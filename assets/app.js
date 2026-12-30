@@ -1,14 +1,18 @@
-import {avvia3D,Vista,giraTutto,creaG,creaOggetto} from './scena.js';
+import {avvia3D,Vista,giraTutto,creaG,creaOggetto} from './scena.js?v=3';
 import {apriChat,chiudiChat} from './commenti.js';
 
 // ===== LE APP =====
 // Per aggiungere un'app basta aggiungere una voce qui.
 // stato: "available" (si apre), "soldout" (non si apre), "next" (in arrivo)
-// oggetto: la grafica 3D, tra "valigia", "macchina" e "telo" (si creano in scena.js)
+// oggetto: la grafica 3D, tra "valigia", "isola", "macchina" e "telo" (si creano in scena.js)
+// chatInterna: l'app ha già la sua chat, quindi niente pulsante Comments del sito
 const APP=[
  {nome:"App Argentina",slug:"argentina",cat:"viaggi",stato:"available",oggetto:"valigia",url:"apps/argentina/",peso:"6,1 MB",
   testo:"Basta chat infinite su dove andare. Scegli i posti sulla cartina, componi il tuo giro e guarda quelli degli altri.",
   puoi:["Comporre il tuo viaggio trascinando i posti sulla cartina","Salvarlo sul sito e vedere i viaggi di tutti","Partire dal viaggio di un altro e cambiarlo","Vedere giorni, chilometri e tempi di ogni spostamento","Scoprire foto, esperienze e piatti di ogni posto","Stimare il budget a persona"]},
+ {nome:"My Favignana",slug:"favignana",cat:"viaggi",stato:"available",oggetto:"isola",chatInterna:true,url:"apps/favignana/",peso:"2,4 MB",
+  testo:"Dove si fa il bagno oggi? Vento, onde e marea ti dicono quali cale di Favignana hanno il mare calmo, adesso e nei prossimi giorni.",
+  puoi:["Vedere sulla mappa quali cale sono calme, ora per ora","Aprire ogni cala con foto, accesso e indicazioni","Lasciare foto e commenti di chi c'è stato","Chattare con tutti e consigliare una cala","Creare gruppi, aperti o privati con un link","Girare l'isola in 3D o dal satellite"]},
  {nome:"App PLIS",slug:"plis",cat:"manutenzione",stato:"soldout",oggetto:"macchina"},
  {nome:"???",slug:"next",cat:"in arrivo",stato:"next",oggetto:"telo"}
 ];
@@ -48,12 +52,12 @@ disegna();
 const scarica=a=>`href="${a.url}index.html" download="app-${a.slug}.html"`;
 function scheda(a){const s=$('scheda');
  s.innerHTML=`<section class="palco"><canvas aria-hidden="true"></canvas></section><section class="info"><a class="indietro" href="#apps">← Back</a><h1 tabindex="-1">${a.nome}</h1><p class="desc">${a.testo}</p><h2>Cosa puoi fare</h2><ul>${a.puoi.map(p=>`<li>${p}</li>`).join("")}</ul>
- <div class="azioni"><a class="az usa" href="#${a.slug}-live"><b>Use it online</b><span>Si apre qui, dentro il sito</span></a><a class="az giu" ${scarica(a)}><b>Download</b><span>Un file da tenere, ${a.peso}</span><i></i><i></i><i></i><i></i></a><button class="az fb" type="button"><b>Comments</b><span>Leggi e scrivi, come in chat</span></button></div><p class="man"><a href="${a.url}manuale.html">Leggi il manuale</a></p></section>`;
- s.querySelector('.fb').onclick=()=>apriChat(a);const u=s.querySelector('.usa');u.onpointermove=e=>{const r=u.getBoundingClientRect();u.style.setProperty('--x',e.clientX-r.left+'px');u.style.setProperty('--y',e.clientY-r.top+'px')};
+ <div class="azioni"><a class="az usa" href="#${a.slug}-live"><b>Use it online</b><span>Si apre qui, dentro il sito</span></a><a class="az giu" ${scarica(a)}><b>Download</b><span>Un file da tenere, ${a.peso}</span><i></i><i></i><i></i><i></i></a>${a.chatInterna?"":'<button class="az fb" type="button"><b>Comments</b><span>Leggi e scrivi, come in chat</span></button>'}</div><p class="man"><a href="${a.url}manuale.html">Leggi il manuale</a></p></section>`;
+ s.querySelector('.fb')?.addEventListener('click',()=>apriChat(a));const u=s.querySelector('.usa');u.onpointermove=e=>{const r=u.getBoundingClientRect();u.style.setProperty('--x',e.clientX-r.left+'px');u.style.setProperty('--y',e.clientY-r.top+'px')};
  if(con3D)vScheda=new Vista(s.querySelector('canvas'),q=>creaOggetto(q,{oggetto:a.oggetto,trascina:true}),{z:10.5,y:1,fov:28})}
 
 // ----- app usata dentro il sito
-function live(a){$('live').innerHTML=`<div class="barra"><a href="#${a.slug}">← Back</a><strong>${a.nome}</strong><span><a ${scarica(a)}>Download</a><button type="button">Comments</button></span></div><iframe src="${a.url}index.html" title="${a.nome}" allow="fullscreen; clipboard-write"></iframe>`;$('live').querySelector('button').onclick=()=>apriChat(a)}
+function live(a){$('live').innerHTML=`<div class="barra"><a href="#${a.slug}">← Back</a><strong>${a.nome}</strong><span><a ${scarica(a)}>Download</a>${a.chatInterna?"":'<button type="button">Comments</button>'}</span></div><iframe src="${a.url}index.html" title="${a.nome}" allow="fullscreen; clipboard-write; geolocation"></iframe>`;$('live').querySelector('button')?.addEventListener('click',()=>apriChat(a))}
 
 // ----- navigazione: #apps, #argentina, #argentina-live
 let yHome=0,prima='sito';

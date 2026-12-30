@@ -1,6 +1,7 @@
 // Oggetti 3D: la G, il blocco SOLD OUT e le "copertine" delle app.
 import * as T from './three/three.module.min.js';
 import {RoundedBoxGeometry} from './three/RoundedBoxGeometry.js';
+import ISOLA from './isola.js';
 const ACID='#b6ff00', INK='#0b0b0b', FONT='Archivo';
 let R,env; const viste=new Set(); const mouse={x:0,y:0,v:0,cx:-9999,cy:-9999};
 addEventListener('pointermove',e=>{const x=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1;mouse.v=Math.min(1,mouse.v+Math.hypot(x-mouse.x,y-mouse.y)*.5);mouse.x=x;mouse.y=y;mouse.cx=e.clientX;mouse.cy=e.clientY},{passive:true});
@@ -80,6 +81,41 @@ function valigia(v){const g=new T.Group();v.perno.add(g);
  ad(.5,.5,-.55,-.85,-.2,(q,w)=>{q.fillStyle='#fff';q.fillRect(0,0,w,w);q.fillStyle=INK;q.textAlign='center';q.font=`900 190px ${FONT}`;q.fillText('BUE',w/2,w*.62)});
  v.perno.add(ombra(3.8,2.4,-1.56));g.position.y=-.12;v.perno.position.y=-.2;return(t,dt)=>{}}
 
+// ---------- My Favignana: plastico dell'isola, costa e rilievo veri (forma in isola.js)
+function isola(v){const g=new T.Group();v.perno.add(g);const W=176,H=110,L=3.7,P=2.34,b=atob(ISOLA),c=cromo(),val=(x,z)=>b.charCodeAt(Math.max(0,Math.min(H-1,z))*W+Math.max(0,Math.min(W-1,x)));
+ const z0=v.cam.position.z,inquadra=()=>{const d=z0*Math.max(1,1.1/v.cam.aspect);v.cam.position.set(0,d*.52,d*.854);v.cam.lookAt(0,0,0)};
+ const alt=q=>q<100?-.06*(100-q)/20:Math.min(1,(q-100)/22)*.075+Math.max(0,q-122)/133*.5, suolo=(u,w)=>alt(val(Math.round(u*(W-1)),Math.round(w*(H-1))));
+ // terra
+ const p=[],col=[],ix=[],tufo=new T.Color('#f4e3bd'),campo=new T.Color('#b9c98a'),monte=new T.Color('#6f8f5c'),k=new T.Color();
+ for(let j=0;j<H;j++)for(let i=0;i<W;i++){const q=val(i,j),n=Math.sin(i*.9)*Math.sin(j*.7+i*.2)*.5+.5;p.push((i/(W-1)-.5)*L,alt(q),(j/(H-1)-.5)*P);k.copy(tufo).lerp(campo,Math.min(1,Math.max(0,(q-119)/5))*(.65+n*.35)).lerp(monte,Math.min(1,Math.max(0,(q-132)/45)));col.push(k.r,k.g,k.b)}
+ for(let j=0;j<H-1;j++)for(let i=0;i<W-1;i++){const a=j*W+i;if(Math.max(val(i,j),val(i+1,j),val(i,j+1),val(i+1,j+1))>84)ix.push(a,a+W,a+1,a+1,a+W,a+W+1)}
+ const tg=new T.BufferGeometry();tg.setAttribute('position',new T.Float32BufferAttribute(p,3));tg.setAttribute('color',new T.Float32BufferAttribute(col,3));tg.setIndex(ix);tg.computeVertexNormals();g.add(M(tg,new T.MeshStandardMaterial({vertexColors:true,roughness:.75,envMapIntensity:.75})));
+ // mare: chiaro vicino a riva, blu al largo
+ const mt=tela(W*4,H*4,(q,w,h)=>{const d=document.createElement('canvas');d.width=W;d.height=H;const x=d.getContext('2d'),im=x.createImageData(W,H),A=[150,240,226],B=[24,170,200],C=[8,92,168];for(let i=0;i<W*H;i++){const t=Math.min(1,(100-Math.min(100,b.charCodeAt(i)))/75),e=t<.4?t/.4:(t-.4)/.6,[f,o]=t<.4?[A,B]:[B,C];for(let n=0;n<3;n++)im.data[i*4+n]=f[n]+(o[n]-f[n])*e;im.data[i*4+3]=255}x.putImageData(im,0,0);q.imageSmoothingQuality='high';q.drawImage(d,0,0,w,h)});
+ const mg=new T.PlaneGeometry(L,P,56,36);mg.rotateX(-Math.PI/2);const mare=M(mg,new T.MeshPhysicalMaterial({map:mt,roughness:.2,clearcoat:1,clearcoatRoughness:.12,envMapIntensity:.7}));g.add(mare);
+ g.add(M(new T.BoxGeometry(L,.3,P),new T.MeshPhysicalMaterial({color:'#0b62ad',roughness:.15,clearcoat:1}),0,-.172,0));
+ // base con il nome
+ g.add(M(box(L+.14,.42,P+.14,.05),nero(.3),0,-.5,0));g.add(M(box(L+.18,.045,P+.18,.02),c,0,-.3,0));
+ const nome=(w,x,z,ry)=>g.add(M(new T.PlaneGeometry(w,.27),new T.MeshStandardMaterial({roughness:.5,transparent:true,map:tela(1400,Math.round(1400*.27/w),(q,a,h)=>{q.fillStyle=ACID;q.textAlign='center';q.textBaseline='alphabetic';q.font=`900 200px ${FONT}`;const m=q.measureText('FAVIGNANA');q.setTransform((a-20)/m.width,0,0,(h-12)/m.actualBoundingBoxAscent,a/2,h-6);q.fillText('FAVIGNANA',0,0)})}),x,-.505,z,0,ry));
+ const X=(L+.14)/2+.004,Z=(P+.14)/2+.004;nome(3.4,0,Z,0);nome(3.4,0,-Z,Math.PI);nome(2.05,X,0,Math.PI/2);nome(2.05,-X,0,-Math.PI/2);
+ // cale: verde calma, giallo poco mossa, arancio mossa
+ const pos=(u,w)=>[(u-.5)*L,suolo(u,w),(w-.5)*P];
+ const palle=[[.484,.503,'#23d17a'],[.785,.86,'#ffc21c'],[.595,.687,'#23d17a'],[.128,.594,'#ff8a3c'],[.177,.268,'#ffc21c'],[.659,.383,'#23d17a'],[.333,.671,'#ff8a3c']].map(([u,w,cl])=>{const[x,y,z]=pos(u,w),o=new T.Group();o.position.set(x,Math.max(0,y),z);o.add(M(cil(.012,.012,.26,8),c,0,.13,0));o.add(M(new T.SphereGeometry(.075,24,16),new T.MeshPhysicalMaterial({color:cl,roughness:.2,clearcoat:1}),0,.3,0));g.add(o);return o});
+ // segnaposto grande
+ const pin=new T.Group(),sg=new T.Shape(),R0=.33,an=.62;sg.moveTo(0,0);sg.lineTo(R0*Math.cos(an),.78-R0*Math.sin(an));sg.absarc(0,.78,R0,-an,Math.PI+an,false);sg.lineTo(0,0);const bu=new T.Path();bu.absarc(0,.78,.145,0,Math.PI*2,true);sg.holes.push(bu);
+ const pg=new T.ExtrudeGeometry(sg,{depth:.1,bevelEnabled:true,bevelSize:.03,bevelThickness:.04,bevelSegments:5,curveSegments:40});pg.translate(0,.03,-.05);pin.add(M(pg,new T.MeshPhysicalMaterial({color:'#ff3d1f',roughness:.2,clearcoat:1,envMapIntensity:.7})));for(const z of[.09,-.09])pin.add(M(new T.TorusGeometry(.15,.028,12,40),c,0,.81,z));
+ const[px,py,pz]=pos(.78,.6);pin.position.set(px,py,pz);pin.scale.setScalar(1.15);g.add(pin);const om=ombra(.6,.6,Math.max(0,py)+.09,.55);om.position.x=px;om.position.z=pz;g.add(om);
+ // gozzo
+ const go=new T.Group(),sh=new T.Shape();sh.moveTo(.2,0);sh.quadraticCurveTo(.08,.085,-.17,.06);sh.lineTo(-.17,-.06);sh.quadraticCurveTo(.08,-.085,.2,0);const sc=(d,m,y,s)=>{const e=new T.ExtrudeGeometry(sh,{depth:d,bevelEnabled:true,bevelSize:.012,bevelThickness:.012,bevelSegments:2});e.rotateX(-Math.PI/2);const o=M(e,m,0,y,0);o.scale.set(s,1,s);go.add(o)};
+ const bi=new T.MeshPhysicalMaterial({color:'#fff',roughness:.25,clearcoat:1});sc(.05,bi,0,1);sc(.018,new T.MeshStandardMaterial({color:'#1668d8',roughness:.4}),.065,1.03);sc(.012,new T.MeshStandardMaterial({color:'#c98a4b',roughness:.6}),.09,.86);
+ for(const x of[-.12,.03])for(const z of[-.04,.04])go.add(M(cil(.005,.005,.13,6),c,x,.16,z));go.add(M(box(.2,.014,.12,.006),new T.MeshStandardMaterial({color:'#ff4b2b',roughness:.5}),-.045,.23,0));
+ const scia=M(new T.PlaneGeometry(.5,.2),new T.MeshBasicMaterial({transparent:true,depthWrite:false,map:tela(128,64,(q)=>{const n=q.createLinearGradient(0,0,128,0);n.addColorStop(0,'rgba(255,255,255,0)');n.addColorStop(1,'rgba(255,255,255,.85)');q.fillStyle=n;q.beginPath();q.moveTo(128,26);q.lineTo(0,0);q.lineTo(26,32);q.lineTo(0,64);q.lineTo(128,38);q.fill()})}),-.38,.022,0,-Math.PI/2);go.add(scia);go.scale.setScalar(1.1);g.add(go);
+ const via=a=>{const x=Math.cos(a),z=Math.sin(a),r=(x**4+z**4)**-.25;return[x*r*1.67,z*r*1.04]};
+ g.add(ombra(5,3.7,-.73));g.position.y=-.18;g.scale.setScalar(1.02);const O=mg.attributes.position;
+ return(t,dt)=>{inquadra();for(let i=0;i<O.count;i++){const x=O.getX(i),z=O.getZ(i);O.setY(i,.007*Math.sin(x*6+t*1.6)+.006*Math.sin(z*7-t*1.2+x*3))}O.needsUpdate=true;mg.computeVertexNormals();
+  const s=Math.abs(Math.sin(t*1.9));pin.position.y=py+.03+s*.16;pin.rotation.y=-v.perno.rotation.y+.25*Math.sin(t*.9);om.material.opacity=1-s*.5;palle.forEach((o,i)=>o.scale.setScalar(1+.08*Math.sin(t*2.2+i*1.7)));
+  const a=1.9-t*.22,[x,z]=via(a),[x2,z2]=via(a-.02);go.position.set(x,.005+.012*Math.sin(t*2.4),z);go.rotation.set(.07*Math.sin(t*2),Math.atan2(-(z2-z),x2-x),.05*Math.sin(t*2.6),'YXZ')}}
+
 // ---------- App PLIS: confezionatrice inventata
 function macchina(v){const g=new T.Group();v.perno.add(g);const c=cromo(),n=nero(),a=verde(),sat=new T.MeshStandardMaterial({color:'#c9ccd0',metalness:1,roughness:.28});
  g.add(M(box(2.0,.85,1.3,.06),n,0,-1.15,0));g.add(M(box(2.06,.09,1.36,.03),c,0,-.7,0));
@@ -115,7 +151,7 @@ function telo(v){const N=220,K=90,p=[],ix=[],H=2.3,base=[];
  v.perno.add(ombra(4.4,4.2,-H/2-.01));let e=0;v.scuoti=()=>{e=1};const P=g.attributes.position;
  return(t,dt)=>{e*=.965;const on=e>.02;if(on||v._w){v._w=on;for(let i=0;i<base.length;i++){const[x,y,z,s,a]=base[i],w=on?e*s*.13*Math.sin(t*22+a*3+y*3):0;P.setXYZ(i,x*(1+w),y+(on&&s<.35?e*.12*Math.abs(Math.sin(t*16+a)):0),z*(1+w))}P.needsUpdate=true;g.computeVertexNormals()}car.rotation.x=.04*Math.sin(t*1.4)+e*.5*Math.sin(t*20)}}
 
-const FAI={valigia,macchina,telo};
+const FAI={valigia,isola,macchina,telo};
 // Card e schermata: oggetto che gira piano, segue il mouse, si trascina; con blocco se sold out
 export function creaOggetto(v,{oggetto,soldout,trascina}){
  const passo=FAI[oggetto](v),st={su:0,vuole:0,a:oggetto==='macchina'?-.55:-.42,va:0,px:0,py:0};let bl;
