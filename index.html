@@ -7,14 +7,29 @@
 <meta name="description" content="App gratuite e open source di Giulio: si usano online, si scaricano, si migliorano insieme.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230b0b0b'/%3E%3Cpath d='M26 12Q23 6 17 6L16 1 15 6Q7 8 6 15L1 16 6 17Q7 25 15 26L16 31 17 26 22 24 24 29 24 17 29 16 14 14 20 18V21Q12 24 11 16 12 7 26 12Z' fill='%23b6ff00'/%3E%3C/svg%3E">
 <link rel="preload" href="assets/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/stile.css?v=5">
+<link rel="stylesheet" href="assets/stile.css?v=6">
 </head>
 <body>
+<script>/* si apre sempre dall'alto: Safari non deve ripristinare la posizione mentre la pagina si sta ancora riempiendo */
+try{history.scrollRestoration="manual";if(/^#(apps|home)$/.test(location.hash))history.replaceState(null,"",location.pathname+location.search)}catch(e){}</script>
 <div id="sito">
  <header class="testa">
   <a class="logo" href="#home" aria-label="Giulio's Apps, inizio"><canvas id="g"></canvas></a>
  </header>
  <div class="hero"><video id="video" muted loop playsinline autoplay poster="assets/hero.jpg" aria-label="Tramonto sul mare con un fuoco acceso sugli scogli"></video><canvas class="grana" aria-hidden="true"></canvas></div>
+<script>/* video della home: parte subito; se il telefono blocca l'avvio (es. risparmio energetico) mostra la stessa scena come immagine animata */
+(function(){
+ var v=document.getElementById("video"),riserva=null;
+ v.muted=v.defaultMuted=true;v.src=innerWidth<700?"assets/hero-s.mp4":"assets/hero.mp4";
+ if(matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause();return}
+ function scorta(){if(riserva)return;riserva=new Image();riserva.className="riserva";riserva.alt="";riserva.onload=function(){if(v.paused)v.after(riserva);else riserva=null};riserva.onerror=function(){riserva=null};riserva.src="assets/hero.webp"}
+ function via(){if(!v.paused||document.hidden||v.offsetParent===null)return;var p=v.play();if(p)p.catch(function(e){if(e.name==="NotAllowedError")scorta()})}
+ v.addEventListener("playing",function(){if(riserva){riserva.remove();riserva=null}});
+ via();v.addEventListener("canplay",via);addEventListener("pageshow",via);document.addEventListener("visibilitychange",via);
+ setTimeout(function(){if(v.paused&&v.offsetParent!==null)scorta()},2500);
+ ["touchend","click"].forEach(function(n){document.addEventListener(n,via,{passive:true})});
+ window.avviaVideo=via;
+})();</script>
  <main id="apps">
   <div class="titolo"><h1>Available Now</h1><p>App gratis e open source. Le apri, le usi, te le porti via.</p></div>
   <div class="filtri" id="filtri" hidden></div>
@@ -35,6 +50,6 @@
   <p class="nota"><span id="chpub">Nome e commento sono visibili a tutti.</span> <button type="button" id="chcapo" hidden>Accesso gestore</button></p>
  </form>
 </aside>
-<script type="module" src="assets/app.js?v=5"></script>
+<script type="module" src="assets/app.js?v=6"></script>
 </body>
 </html>
