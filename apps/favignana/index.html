@@ -96,6 +96,7 @@ h1{font-size:27px;line-height:1.1;letter-spacing:-.025em;font-weight:700}
 .galleria figcaption{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 8px;font-size:11px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.6))}
 .corpo{padding:16px 6px 0}
 h2{font-size:25px;letter-spacing:-.022em;line-height:1.15}
+#nomeCala{outline:0}
 .stato{margin-top:14px;padding:13px 15px;border-radius:16px;background:var(--c);color:var(--su-l)}
 .stato div{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:19px;font-weight:700;letter-spacing:-.01em}
 .stato div span{font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -114,8 +115,8 @@ h3{font-size:17px;margin:24px 0 6px;letter-spacing:-.01em}
 
 /* Comandi mappa */
 .fab{position:fixed;z-index:9;right:16px;top:16px;display:flex;gap:8px}
-.fab button{height:42px;min-width:42px;padding:0 13px;border-radius:13px;display:grid;place-items:center;font-size:13.5px;font-weight:600}
-.fab button.q{padding:0}
+.fab button,.fab a{height:42px;min-width:42px;padding:0 13px;border-radius:13px;display:grid;place-items:center;font-size:13.5px;font-weight:600}
+.fab .q{padding:0}.fab a{color:inherit}.fab .torna svg{width:11px}
 .maplibregl-ctrl-attrib{background:var(--vetro)!important;color:var(--testo2)!important;font-size:10.5px}
 .maplibregl-ctrl-attrib a{color:var(--testo2)!important}
 
@@ -135,9 +136,16 @@ dialog::backdrop{background:rgba(0,10,15,.55)}
 .dlg ul{padding-left:18px;margin:6px 0}
 
 @media (max-width:760px){
-  .pannello{left:0;right:0;bottom:0;top:auto;width:auto;height:var(--h,330px);border-radius:24px 24px 0 0;transition:height .38s var(--ease)}
-  .pannello.trascina{transition:none}
-  .testa{padding:0 16px 10px;touch-action:none}
+  /* Sul telefono scorre la pagina intera, non un riquadro: così Safari restringe da solo la sua barra.
+     La mappa resta ferma dietro e il pannello le sale sopra. */
+  html,body{height:auto;overflow:visible}
+  html.ferma,html.ferma body{height:100%;overflow:hidden}
+  #mappa{bottom:auto;height:100vh;height:100lvh}
+  .pannello{position:relative;left:0;top:0;width:auto;overflow:visible;border-radius:24px 24px 0 0;background:var(--fondo);-webkit-backdrop-filter:none;backdrop-filter:none;
+    margin-top:calc(100vh - var(--bar) - var(--basso,300px));margin-top:calc(100svh - var(--bar) - var(--basso,300px));min-height:100vh;min-height:100lvh;padding-bottom:var(--bar)}
+  .scorri{overflow:visible;flex:none}
+  .testa{padding:0 16px 10px;position:sticky;top:0;z-index:2;background:var(--fondo);border-radius:24px 24px 0 0}
+  .incima .testa{border-radius:0}
   .maniglia{display:block;width:100%;height:22px}
   .maniglia::after{content:"";display:block;width:38px;height:5px;border-radius:3px;background:var(--velo2);margin:0 auto;position:relative;top:8px}
   h1{font-size:23px}
@@ -148,6 +156,8 @@ dialog::backdrop{background:rgba(0,10,15,.55)}
   .fab{top:calc(12px + env(safe-area-inset-top));right:12px}
   .galleria figure{height:180px}
   .maplibregl-ctrl-bottom-left{bottom:auto;top:calc(8px + env(safe-area-inset-top))}
+  .fab .torna{position:fixed;left:12px;top:calc(12px + env(safe-area-inset-top))}
+  .contorna .maplibregl-ctrl-bottom-left{left:56px}
 }
 
 /* ---------- Navigazione fra pagine ---------- */
@@ -246,7 +256,6 @@ textarea.campo{flex:1;min-width:0;overflow-y:auto}
   #nav button svg{width:21px;height:21px}
   #nav button[aria-current=page]{background:none;color:var(--acc)}
   .inchat.vistaChat #nav{display:none}
-  .pannello{bottom:var(--bar)!important}
   #chat{bottom:auto;height:var(--vv,100dvh)}
   .colonna{inset:0 0 var(--bar);width:auto;border-radius:0;background:var(--fondo);padding-top:env(safe-area-inset-top)}
   .colonna .testa{padding-top:18px}
@@ -316,6 +325,7 @@ textarea.campo{flex:1;min-width:0;overflow-y:auto}
 <dialog id="grande" aria-label="Foto"><img alt=""><button data-chiudi>Chiudi</button></dialog>
 
 <div class="fab">
+  <a class="vetro q torna" id="torna" href="../../#favignana" aria-label="Torna a Giulio's Apps" hidden><svg viewBox="0 0 10 17" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 1.5l-7 7 7 7"/></svg></a>
   <button class="vetro" id="stileMappa">Satellite</button>
   <button class="vetro q" id="tema" aria-label="Cambia tema chiaro o scuro"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 3a9 9 0 0 1 0 18Z" fill="currentColor"/></svg></button>
   <button class="vetro q" id="info" aria-label="Come funziona e fonti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.6v.1"/></svg></button>
@@ -659,7 +669,7 @@ function avviaMappa(){
   if (telefono()) mappa.once("idle",()=>{ const x=$(".maplibregl-ctrl-attrib"); x?.classList.remove("maplibregl-compact-show"); x?.removeAttribute("open"); });
   const z = () => $("#mappa").classList.toggle("vicino", mappa.getZoom()>=13.7);
   mappa.on("zoom",z); z();
-  mappa.on("click",()=>{ if (telefono()) foglio("basso"); });
+  mappa.on("click",()=>{ if (telefono()) foglio("basso",true); });
 }
 function segnaposti(){
   const A=tutte(S.i);
@@ -671,7 +681,7 @@ function segnaposti(){
 /* ---------- Navigazione ---------- */
 function apri(id){
   if (!S.dati) return;
-  if (!S.sel) S.scorri = $("#scorri").scrollTop;
+  if (!S.sel) S.scorri = telefono() ? scrollY : $("#scorri").scrollTop;
   S.sel=id; for (const k in segni) segni[k].classList.toggle("sel",k===id);
   $("#elenco").hidden=true; $("#scheda").hidden=false; $("#pannello").classList.add("aperta");
   scheda(true); $("#scorri").scrollTop=0; foglio("mezzo"); $("#nomeCala").focus({preventScroll:true});
@@ -681,7 +691,7 @@ function apri(id){
 function chiudiScheda(){
   staccaCala?.(); staccaCala=null; S.sel=null; for (const k in segni) segni[k].classList.remove("sel");
   $("#scheda").hidden=true; $("#elenco").hidden=false; $("#pannello").classList.remove("aperta");
-  $("#scorri").scrollTop=S.scorri||0; foglio(S.livello==="basso"?"basso":"mezzo"); mappa?.fitBounds(ISOLA,{padding:margini(),duration:700});
+  $("#scorri").scrollTop=S.scorri||0; foglio(S.livello==="basso"?"basso":"mezzo"); if (telefono()) scrollTo(0,S.scorri||0); mappa?.fitBounds(ISOLA,{padding:margini(),duration:700});
 }
 function scegli(i){
   i=Math.max(S.adesso,Math.min(S.dati.ore.length-1,i)); if (i===S.i) return;
@@ -700,16 +710,17 @@ $("#pannello").addEventListener("click",e=>{ const r=e.target.closest("[data-id]
 S.livello="basso";
 const altezze = () => ({basso:Math.min($("#testa").offsetHeight+(S.sel?90:14),innerHeight*.6), mezzo:Math.round(innerHeight*.6), alto:innerHeight-70-barra()});
 const altezza = () => altezze()[S.livello];
-function foglio(l){ if (l) S.livello=l; $("#pannello").style.setProperty("--h",altezza()+"px"); }
-{ const t=$("#testa"), p=$("#pannello"); let y0=null,h0=0,mosso=false;
-  t.addEventListener("pointerdown",e=>{ if (!telefono()||e.target.closest("button:not(.maniglia),.barre")) return; y0=e.clientY; h0=p.offsetHeight; mosso=false; t.setPointerCapture(e.pointerId); });
-  t.addEventListener("pointermove",e=>{ if (y0==null) return; const d=y0-e.clientY; if (Math.abs(d)>5) mosso=true; if (mosso){ p.classList.add("trascina"); p.style.setProperty("--h",Math.max(90,Math.min(innerHeight-60-barra(),h0+d))+"px"); } });
-  const fine=e=>{ if (y0==null) return; const d=y0-e.clientY; y0=null; p.classList.remove("trascina");
-    const o=["basso","mezzo","alto"], k=o.indexOf(S.livello);
-    foglio(!mosso ? o[(k+1)%3] : Math.abs(d)<40 ? S.livello : (()=>{ const A=altezze(), h=p.offsetHeight; let s=o.slice().sort((a,b)=>Math.abs(A[a]-h)-Math.abs(A[b]-h))[0]; return s===S.livello ? o[Math.max(0,Math.min(2,k+Math.sign(d)))] : s; })()); };
-  t.addEventListener("pointerup",fine); t.addEventListener("pointercancel",fine);
-  $("#maniglia").addEventListener("keydown",e=>{ if (e.key==="Enter"||e.key===" "){ e.preventDefault(); const o=["basso","mezzo","alto"]; foglio(o[(o.indexOf(S.livello)+1)%3]); } });
-  addEventListener("resize",()=>foglio()); }
+// Sul telefono i tre livelli sono punti di scorrimento della pagina
+function foglio(l,dolce){
+  if (l) S.livello=l; if (!telefono()||$("#pannello").hidden) return;
+  const A=altezze(); $("#pannello").style.setProperty("--basso",A.basso+"px");
+  if (l) scrollTo({top:Math.max(0,A[l]-A.basso),behavior:dolce&&!matchMedia("(prefers-reduced-motion:reduce)").matches?"smooth":"instant"});
+}
+$("#maniglia").onclick=()=>{ const o=["basso","mezzo","alto"]; foglio(o[(o.indexOf(S.livello)+1)%3],true); };
+addEventListener("scroll",()=>{ if (!telefono()||$("#pannello").hidden) return;
+  const A=altezze(), h=scrollY+A.basso; S.livello=["basso","mezzo","alto"].sort((a,b)=>Math.abs(A[a]-h)-Math.abs(A[b]-h))[0];
+  $("#pannello").classList.toggle("incima",$("#pannello").getBoundingClientRect().top<=0); },{passive:true});
+addEventListener("resize",()=>foglio());
 
 /* ---------- Comandi ---------- */
 $("#aggiorna").onclick=carica;
@@ -953,10 +964,10 @@ $("#gestore").onclick=async()=>{ const b=$("#gestore"); try{ const A=await archi
 
 /* ---------- Pagine ---------- */
 function pagina(p){
-  const chat=p==="chat"; $("#chat").hidden=!chat; $("#pannello").hidden=chat; $(".fab").hidden=chat; document.body.classList.toggle("vistaChat",chat);
+  const chat=p==="chat", era=!$("#chat").hidden; if (chat&&!era) S.pos=scrollY; document.documentElement.classList.toggle("ferma",chat); $("#chat").hidden=!chat; $("#pannello").hidden=chat; $(".fab").hidden=chat; document.body.classList.toggle("vistaChat",chat);
   document.querySelectorAll("#nav button").forEach(b=>b.setAttribute("aria-current",b.dataset.p===p?"page":"false"));
   if (chat){ avviaChat(); if (!C.gruppo){ if (telefono()) chiudiGruppo(); else apriGruppo("gruppi","isola"); } }
-  else { document.body.classList.remove("inchat"); history.replaceState(null,"",location.pathname+location.search); foglio(); }
+  else { document.body.classList.remove("inchat"); history.replaceState(null,"",location.pathname+location.search); foglio(); if (era&&telefono()) scrollTo(0,S.pos||0); }
   if (chat&&C.gruppo) document.body.classList.add("inchat");
 }
 $("#nav").addEventListener("click",e=>{ const b=e.target.closest("[data-p]"); if (b) pagina(b.dataset.p); });
@@ -967,6 +978,7 @@ if (window.visualViewport){ const v=()=>document.documentElement.style.setProper
 /* ---------- Avvio ---------- */
 if (memoria.leggi("tema")==="chiaro") tema("chiaro");
 stile=memoria.leggi("mappa")==="sat"?"sat":"map";
+if (window.top===window && location.pathname.includes("/apps/favignana/")){ $("#torna").hidden=false; document.body.classList.add("contorna"); }
 foglio(); avviaMappa(); carica(); rotta();
 setInterval(()=>{ if (!document.hidden) carica(); }, 15*60e3);
 document.addEventListener("visibilitychange",()=>{ if (!document.hidden && (!S.dati || Date.now()-S.dati.quando>10*60e3)) carica(); });
