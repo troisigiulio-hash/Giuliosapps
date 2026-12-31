@@ -116,7 +116,7 @@ var avviso=document.getElementById('status-notice');
 new MutationObserver(function(){if(avviso.textContent){a.querySelector('i').style.display='none';p.textContent='Il gioco non riesce a partire su questo browser. Prova con Chrome o Safari aggiornati.'}}).observe(avviso,{childList:true,subtree:true});
 });
 </script>
-</head>
+<script src="classifica.js"></script></head>
 	<body>
 		<canvas id="canvas">
 			Your browser does not support the canvas tag.
@@ -136,6 +136,20 @@ new MutationObserver(function(){if(avviso.textContent){a.querySelector('i').styl
 (function () {
 	var originale = window.fetch.bind(window);
 	window.fetch = function (risorsa, opzioni) {
+		if (typeof risorsa === 'string' && /index\.pck$/.test(risorsa)) {
+			return Promise.all(["index.pck.a", "index.pck.b"].map(function (n) { return originale(risorsa.replace('index.pck', n), opzioni); })).then(function (pezzi) {
+				for (var i = 0; i < pezzi.length; i++) if (!pezzi[i].ok) return pezzi[i];
+				var ora = 0, lettore = pezzi[0].body.getReader();
+				return new Response(new ReadableStream({ pull: function avanti(c) {
+					return lettore.read().then(function (r) {
+						if (!r.done) return c.enqueue(r.value);
+						if (++ora === pezzi.length) return c.close();
+						lettore = pezzi[ora].body.getReader();
+						return avanti(c);
+					});
+				} }), { headers: { 'Content-Type': 'application/octet-stream' } });
+			});
+		}
 		if (typeof risorsa !== 'string' || !/index\.wasm$/.test(risorsa)) return originale(risorsa, opzioni);
 		return originale(risorsa + '.gz', opzioni).then(function (r) {
 			if (!r.ok) return r;
@@ -146,7 +160,7 @@ new MutationObserver(function(){if(avviso.textContent){a.querySelector('i').styl
 </script>
 <script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":14542596,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","experimentalVK":false,"fileSizes":{"index.pck":17864648,"index.wasm":32012415},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

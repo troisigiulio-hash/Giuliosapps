@@ -131,4 +131,4 @@ DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
 
-Auto Sarago e Tonno: mint.gg, dichiarate CC0. Texture: Poly Haven, CC0.
+Auto Lampuga, personaggi e canzoni della radio: originali, creati per questo gioco. Auto Sarago e Tonno: mint.gg, dichiarate CC0. Texture: Poly Haven, CC0.
