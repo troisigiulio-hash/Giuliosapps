@@ -60,7 +60,7 @@ footer canvas{width:min(34vw,380px);aspect-ratio:1}footer p{font-size:clamp(24px
 .usa{--x:50%;--y:50%;background:var(--ink);color:var(--acid);box-shadow:7px 7px 0 var(--acid);isolation:isolate;overflow:hidden}
 .usa:before{content:"";position:absolute;z-index:-1;left:var(--x);top:var(--y);width:0;height:0;border-radius:50%;translate:-50% -50%;background:var(--acid);filter:blur(14px);transition:width .45s,height .45s}
 .usa:hover:before{width:220%;height:900%}.usa:hover{color:var(--ink)}
-.giu{background:var(--acid)}.giu i{position:absolute;top:100%;width:9px;height:0;background:var(--acid);border:3px solid var(--ink);border-top:0;border-radius:0 0 9px 9px;opacity:0;transition:height .5s cubic-bezier(.5,0,.8,1),opacity .1s;z-index:2;width:16px}
+.icona{background:var(--acid)}.giu{background:var(--acid)}.giu i{position:absolute;top:100%;width:9px;height:0;background:var(--acid);border:3px solid var(--ink);border-top:0;border-radius:0 0 9px 9px;opacity:0;transition:height .5s cubic-bezier(.5,0,.8,1),opacity .1s;z-index:2;width:16px}
 .giu i:nth-of-type(1){left:9%}.giu i:nth-of-type(2){left:27%;transition-delay:.12s}.giu i:nth-of-type(3){left:58%;transition-delay:.05s}.giu i:nth-of-type(4){left:84%;transition-delay:.2s}
 .giu:hover i{opacity:1;height:38px}.giu:hover i:nth-of-type(2){height:20px}.giu:hover i:nth-of-type(4){height:27px}
 .fb{background:var(--carta)}.fb:hover{animation:trema .28s linear 2}@keyframes trema{25%{rotate:-1.2deg}75%{rotate:1.2deg}}
