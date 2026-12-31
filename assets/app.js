@@ -17,8 +17,8 @@ const APP=[
   testo:"Dove si fa il bagno oggi? Vento, onde e marea ti dicono quali cale di Favignana hanno il mare calmo, adesso e nei prossimi giorni.",
   puoi:["Vedere sulla mappa quali cale sono calme, ora per ora","Aprire ogni cala con foto, accesso e indicazioni","Lasciare foto e commenti di chi c'è stato","Chattare con tutti e consigliare una cala","Creare gruppi, aperti o privati con un link","Girare l'isola in 3D o dal satellite"]},
  {nome:"Favignana Drift",slug:"favignana-drift",cat:"giochi",stato:"available",oggetto:"cabinato",soloOnline:true,schermoIntero:true,url:"apps/favignana-drift/",
-  testo:"Favignana di notte, sotto la pioggia, tutta di traverso. Scegli l'auto, fai fumare le gomme e batti il tuo record.",
-  puoi:["Giocare dal browser, su computer e telefono","Scegliere tra tre auto: Tonno, Sarago e Tracina","Passare per la Tonnara, il paese, Cala Rossa e il faro","Usare il cambio automatico o manuale","Allungare la derapata per moltiplicare i punti"]},
+  testo:"Favignana di notte, sotto la pioggia, tutta di traverso. Tre giri contro il tempo: scrivi il tuo nome, fai fumare le gomme e scala la classifica.",
+  puoi:["Giocare dal browser, su computer e telefono","Correre una gara di tre giri: contano tempo e punti drift","Entrare in classifica con il tuo nome e battere i record","Scegliere tra quattro auto: Lampuga, Tonno, Sarago e Tracina","Passare per la Tonnara, il paese, Cala Rossa e il faro","Usare il cambio automatico o manuale","Allungare la derapata per moltiplicare i punti","Ascoltare la radio: tarantella, funk brasiliano o elettronica"]},
  {nome:"App PLIS",slug:"plis",cat:"manutenzione",stato:"soldout",oggetto:"macchina"},
  {nome:"???",slug:"next",cat:"in arrivo",stato:"next",oggetto:"telo"}
 ];
