@@ -7,12 +7,13 @@ import {apriChat,chiudiChat} from './commenti.js';
 // oggetto: la grafica 3D, tra "valigia", "isola", "cabinato", "macchina" e "telo" (si creano in scena.js)
 // soloOnline: l'app è fatta di più file, quindi niente pulsante Download
 // schermoIntero: aggiunge il pulsante Full screen quando l'app è aperta
+// interaTel: sul telefono si apre a tutta pagina, senza la barra del sito (l'app ha la sua freccia per tornare)
 // chatInterna: l'app ha già la sua chat, quindi niente pulsante Comments del sito
 const APP=[
  {nome:"App Argentina",slug:"argentina",cat:"viaggi",stato:"available",oggetto:"valigia",url:"apps/argentina/",peso:"6,1 MB",
   testo:"Basta chat infinite su dove andare. Scegli i posti sulla cartina, componi il tuo giro e guarda quelli degli altri.",
   puoi:["Comporre il tuo viaggio trascinando i posti sulla cartina","Salvarlo sul sito e vedere i viaggi di tutti","Partire dal viaggio di un altro e cambiarlo","Vedere giorni, chilometri e tempi di ogni spostamento","Scoprire foto, esperienze e piatti di ogni posto","Stimare il budget a persona"]},
- {nome:"My Favignana",slug:"favignana",cat:"viaggi",stato:"available",oggetto:"isola",chatInterna:true,url:"apps/favignana/",peso:"2,4 MB",
+ {nome:"My Favignana",slug:"favignana",cat:"viaggi",stato:"available",oggetto:"isola",chatInterna:true,interaTel:true,url:"apps/favignana/",peso:"2,4 MB",
   testo:"Dove si fa il bagno oggi? Vento, onde e marea ti dicono quali cale di Favignana hanno il mare calmo, adesso e nei prossimi giorni.",
   puoi:["Vedere sulla mappa quali cale sono calme, ora per ora","Aprire ogni cala con foto, accesso e indicazioni","Lasciare foto e commenti di chi c'è stato","Chattare con tutti e consigliare una cala","Creare gruppi, aperti o privati con un link","Girare l'isola in 3D o dal satellite"]},
  {nome:"Favignana Drift",slug:"favignana-drift",cat:"giochi",stato:"available",oggetto:"cabinato",soloOnline:true,schermoIntero:true,url:"apps/favignana-drift/",
@@ -57,7 +58,7 @@ disegna();
 const scarica=a=>`href="${a.url}index.html" download="app-${a.slug}.html"`;
 function scheda(a){const s=$('scheda');
  s.innerHTML=`<section class="palco"><canvas aria-hidden="true"></canvas></section><section class="info"><a class="indietro" href="#apps">← Back</a><h1 tabindex="-1">${a.nome}</h1><p class="desc">${a.testo}</p><h2>Cosa puoi fare</h2><ul>${a.puoi.map(p=>`<li>${p}</li>`).join("")}</ul>
- <div class="azioni"><a class="az usa" href="#${a.slug}-live"><b>Use it online</b><span>Si apre qui, dentro il sito</span></a>${a.soloOnline?"":`<a class="az giu" ${scarica(a)}><b>Download</b><span>Un file da tenere, ${a.peso}</span><i></i><i></i><i></i><i></i></a>`}${a.chatInterna?"":'<button class="az fb" type="button"><b>Comments</b><span>Leggi e scrivi, come in chat</span></button>'}</div><p class="man"><a href="${a.url}manuale.html">Leggi il manuale</a></p></section>`;
+ <div class="azioni"><a class="az usa" href="#${a.slug}-live"><b>Use it online</b><span>${a.interaTel&&innerWidth<=760?'Si apre a tutto schermo':'Si apre qui, dentro il sito'}</span></a>${a.soloOnline?"":`<a class="az giu" ${scarica(a)}><b>Download</b><span>Un file da tenere, ${a.peso}</span><i></i><i></i><i></i><i></i></a>`}${a.chatInterna?"":'<button class="az fb" type="button"><b>Comments</b><span>Leggi e scrivi, come in chat</span></button>'}</div><p class="man"><a href="${a.url}manuale.html">Leggi il manuale</a></p></section>`;
  s.querySelector('.fb')?.addEventListener('click',()=>apriChat(a));const u=s.querySelector('.usa');u.onpointermove=e=>{const r=u.getBoundingClientRect();u.style.setProperty('--x',e.clientX-r.left+'px');u.style.setProperty('--y',e.clientY-r.top+'px')};
  if(con3D)vScheda=new Vista(s.querySelector('canvas'),q=>creaOggetto(q,{oggetto:a.oggetto,trascina:true}),{z:10.5,y:1,fov:28})}
 
@@ -73,6 +74,7 @@ for(const e of['fullscreenchange','webkitfullscreenchange'])document.addEventLis
 // ----- navigazione: #apps, #argentina, #argentina-live
 let yHome=0,prima='sito';
 function rotta(){const h=decodeURIComponent(location.hash.slice(1)),a=APP.find(x=>x.stato==="available"&&(h===x.slug||h===x.slug+'-live')),dove=!a?'sito':h.endsWith('-live')?'live':'scheda';
+ if(dove==='live'&&a.interaTel&&matchMedia('(max-width:760px),(pointer:coarse) and (max-height:500px)').matches)return location.replace(a.url);
  if(prima==='sito'&&dove!=='sito')yHome=scrollY;chiudiChat();if(dove!=='live'&&$('live').classList.contains('pieno'))pieno(false);
  vScheda?.chiudi();vScheda=null;$('scheda').innerHTML=$('live').innerHTML='';for(const i of['sito','scheda','live'])$(i).hidden=i!==dove;document.body.className=dove;
  document.title=a?`${a.nome} · Giulio's Apps`:"Giulio's Apps";
