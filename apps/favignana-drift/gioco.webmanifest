@@ -1,0 +1,12 @@
+{
+	"name": "Favignana Drift",
+	"short_name": "Fav Drift",
+	"lang": "it",
+	"start_url": "index.html",
+	"scope": "./",
+	"display": "fullscreen",
+	"orientation": "landscape",
+	"background_color": "#08090d",
+	"theme_color": "#08090d",
+	"icons": [{ "src": "icona-home.png", "sizes": "512x512", "type": "image/png" }]
+}
